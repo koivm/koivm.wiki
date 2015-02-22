@@ -1,4 +1,6 @@
-I worked out Factorial and Fibonacci in `Scheme`. I think these are examples we can target for now.
+I worked out Factorial and Fibonacci in `Scheme`. I think these are examples we can target for now. That's all without any error handling.
+
+Also, `Haskell` has this neat trick that I'd like to see in a Lisp at some point: binary functions that have alphanumeric names are by default prefix, and those that have symbol names are by default infix. A function `foo x y` (where `x` and `y` are its arguments) can be called with either `foo x y` or ``x `foo` y`` (backticks to use it as infix). In contrast, a function `> x y` can be called with either `(>) x y` or `x > y`.
 
 ```scheme
 ;; Recursive
