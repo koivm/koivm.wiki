@@ -12,3 +12,4 @@
 - Use `clang`'s `scan_build`.
 - Use `cppcheck`.
 - Use `valgrind` and check for both normal code paths and error-condition code paths.
+- Use `lint` on `BSD` systems.
