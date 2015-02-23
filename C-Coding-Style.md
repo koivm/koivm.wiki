@@ -7,3 +7,8 @@
 - Don't fall into the premature optimization trap, but do think about whether you can improve cache locality easily.
     - Prefer arrays over linked lists when traversal is done more often - or its performance is more important - than insertion.
     - Prefer arrays of `struct`s instead of arrays of `struct *`s when the structs are small.
+- Always use at least `-W -Wall -Wextra -pedantic -Wwrite-strings -Wpointer-arith -Wbad-function-cast` as compiler flags.
+- Build with both `gcc` and `clang`.
+- Use `clang`'s `scan_build`.
+- Use `cppcheck`.
+- Use `valgrind` and check for both normal code paths and error-condition code paths.
