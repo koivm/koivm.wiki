@@ -19,3 +19,4 @@
 - Use `cppcheck`.
 - Use `valgrind` and check for both normal code paths and error-condition code paths.
 - Use `lint(1)` on `BSD` systems.
+- Always check return values and error codes. Including `malloc`. Yes, you may fail if `malloc` fails, but please fail safely instead of crashing.
