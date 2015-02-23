@@ -1,3 +1,4 @@
+- Consider avoiding use of the C preprocessor, it may be tempting sometimes, but its semantics and readability when it comes to side-effects are not always clear. For type-generic code, consider the use of `C11`'s `_Generic` -- in this case a very simple and very clear macro may be tolerated.
 - Consider `#pragma once` instead of `#ifndef FOO`, `#define FOO` and `#endif`.
 - Consider avoiding `typedef`s except to make function pointers more readable.
     - If I declare `foo_t f` in a block of code, it is unclear whether it is a struct or an enum. On the other hand, using `struct foo f` or `enum foo f` makes it clear. This improves locality in coding style.
