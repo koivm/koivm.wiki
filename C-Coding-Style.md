@@ -1,6 +1,6 @@
 - Consider avoiding use of the C preprocessor, it may be tempting sometimes, but its semantics and readability when it comes to side-effects are not always clear or trivial. Furthermore, type-safe macros are not easy to write. For type-generic code, consider the use of `C11`'s `_Generic` -- in this case a very simple and very clear macro that wraps `_Generic` may be tolerated.
 - Consider `#pragma once` instead of `#ifndef FOO`, `#define FOO` and `#endif`.
-- Consider using `enum`s instead of `#define`s.
+- Consider using `enum`s instead of `#define`s. Enums are type-checked and the compiler can warn you about forgetting a `case`-clause for an enum value in a `switch` statement. This is also useful when adding a new value to the `enum` type.
 - Consider using `const` to declare your intent as much as possible. This also helps the compiler catch your mistake of mutating a value you didn't intend to.
     - Consider the difference between `int foo(struct bar *b)` and `int foo(const struct bar *const b)`: it is clear and guaranteed by the compiler that in the latter neither the struct nor the pointer you passed are going to be changed, while in the former you must not assume it is so.
 - Consider using `inline` to declare your intent, even if the compiler is going to ignore you.
@@ -17,7 +17,8 @@
 - Build with both `gcc` and `clang`.
 - Use `clang`'s `scan_build`.
 - Use `cppcheck`.
-- Use `valgrind` and check for both normal code paths and error-condition code paths.
+- Use `valgrind`'s `memcheck` and check for both normal code paths and error-condition code paths.
 - Use `lint(1)` on `BSD` systems.
 - Always check return values and error codes. Including `malloc`. Yes, you may fail if `malloc` fails, but please fail safely instead of crashing.
 - Consider avoiding object-oriented constructs when possible. There is no reason to create `_new` and `_delete` functions for a struct of 2 scalar type elements. And there is almost no reason to create a struct at all in that case anyway. Simple functions that take arguments and return values usually work best.
+- Not C related, but consider automating as much tests (including memory management tests) as possible. Also consider running those tests before every commit using a hook into your version control system (ie, `.git/hooks/pre-commit`).
