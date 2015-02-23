@@ -1,5 +1,9 @@
 - Consider avoiding use of the C preprocessor, it may be tempting sometimes, but its semantics and readability when it comes to side-effects are not always clear or trivial. Furthermore, type-safe macros are not easy to write. For type-generic code, consider the use of `C11`'s `_Generic` -- in this case a very simple and very clear macro that wraps `_Generic` may be tolerated.
 - Consider `#pragma once` instead of `#ifndef FOO`, `#define FOO` and `#endif`.
+- Consider using `enum`s instead of `#define`s.
+- Consider using `const` to declare your intent as much as possible. This also helps the compiler catch your mistake of mutating a value you didn't intend to.
+    - Consider the difference between `int foo(struct bar *b)` and `int foo(const struct bar *const b)`: it is clear and guaranteed by the compiler that in the latter neither the struct nor the pointer you passed are going to be changed, while in the former you must not assume it is so.
+- Consider using `inline` to declare your intent, even if the compiler is going to ignore you.
 - Consider avoiding `typedef`s except to make function pointers more readable.
     - If I declare `foo_t f` in a block of code, it is unclear whether it is a struct or an enum. On the other hand, using `struct foo f` or `enum foo f` makes it clear. This improves locality in coding style.
     - In case of function pointers, it can be tolerated as long as `_func` is appended to the name and the typedef is not one of a pointer. A bad example would be `typedef int (*foo)(int, int)` and a good example would be `typedef int (foo_func)(int, int)`. The latter would be used to declare a variable using `foo_func *myfunc` which makes it (locally) clear that it is a pointer to a function.
