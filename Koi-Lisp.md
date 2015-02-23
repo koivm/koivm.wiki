@@ -59,7 +59,7 @@ Also, `Haskell` has this neat trick that I'd like to see in a Lisp at some point
 
 ;; Tail recursive
 (define (fibonacci-tail n a b)
-  (if [n = 0]
+  (if [n == 0]
       a
       (fibonacci-tail [n - 1] [b + a] a)))
 
