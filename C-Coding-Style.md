@@ -4,5 +4,6 @@
     - In case of function pointers, it can be tolerated as long as `_func` is appended to the name and the typedef is not one of a pointer. A bad example would be `typedef int (*foo)(int, int)` and a good example would be `typedef int (foo_func)(int, int)`. The latter would be used to declare a variable using `foo_func *myfunc` which makes it (locally) clear that it is a pointer to a function.
 - Consider using `talloc` for memory and resource management.
 - Consider using `bool`.
-- Prefer arrays over linked lists when traversal is done more often - or its performance is more important - than insertion.
-- Prefer arrays of `struct`s instead of arrays of `struct *`s when the structs are small.
+- Don't fall into the premature optimization trap, but do think about whether you can improve cache locality easily.
+    - Prefer arrays over linked lists when traversal is done more often - or its performance is more important - than insertion.
+    - Prefer arrays of `struct`s instead of arrays of `struct *`s when the structs are small.
