@@ -1,5 +1,6 @@
 - Consider avoiding use of the C preprocessor, it may be tempting sometimes, but its semantics and readability when it comes to side-effects are not always clear or trivial. Furthermore, type-safe macros are not easy to write. For type-generic code, consider the use of `C11`'s `_Generic` -- in this case a very simple and very clear macro that wraps `_Generic` may be tolerated.
 - Consider `#pragma once` instead of `#ifndef FOO`, `#define FOO` and `#endif`.
+  - It looks like `#pragma once` is not as standard as include guards. See http://stackoverflow.com/questions/1143936/pragma-once-vs-include-guards, for example.
 - Consider using `enum`s instead of `#define`s. Enums are type-checked and the compiler can warn you about forgetting a `case`-clause for an enum value in a `switch` statement. This is also useful when adding a new value to the `enum` type.
 - Consider using `const` to declare your intent as much as possible. This also helps the compiler catch your mistake of mutating a value you didn't intend to.
     - Consider the difference between `int foo(struct bar *b)` and `int foo(const struct bar *const b)`: it is clear and guaranteed by the compiler that in the latter neither the struct nor the pointer you passed are going to be changed, while in the former you must not assume it is so.
