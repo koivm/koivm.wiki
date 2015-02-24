@@ -1,4 +1,5 @@
 - Consider avoiding use of the C preprocessor, it may be tempting sometimes, but its semantics and readability when it comes to side-effects are not always clear or trivial. Furthermore, type-safe macros are not easy to write. For type-generic code, consider the use of `C11`'s `_Generic` -- in this case a very simple and very clear macro that wraps `_Generic` may be tolerated.
+  - I would prefer to keep code C99 for more portability.
 - Consider `#pragma once` instead of `#ifndef FOO`, `#define FOO` and `#endif`.
   - It looks like `#pragma once` is not as standard as include guards. See http://stackoverflow.com/questions/1143936/pragma-once-vs-include-guards, for example.
 - Consider using `enum`s instead of `#define`s. Enums are type-checked and the compiler can warn you about forgetting a `case`-clause for an enum value in a `switch` statement. This is also useful when adding a new value to the `enum` type.
