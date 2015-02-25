@@ -13,7 +13,7 @@
     - In case of function pointers, it can be tolerated as long as `_func` is appended to the name and the typedef is not one of a pointer. A bad example would be `typedef int (*foo)(int, int)` and a good example would be `typedef int (foo_func)(int, int)`. The latter would be used to declare a variable using `foo_func *myfunc` which makes it (locally) clear that it is a pointer to a function.
 - For a module called `Foo`, its files would be called `foo.c` and `foo.h`, where `foo.h` contains its public interface. All symbols must start with `foo_`, including structs and enums. Private elements of a struct must be put into a separate opaque type whose name begins with `foo_` and ends with `_priv`. Enum values must be prefixed with the full enum name and must end with the value's name: `foo_err_type_nomem` for `enum foo_err_type`.
 - Consider using `talloc` for memory and resource management.
-- Consider using `bool`, `unsigned` and `[u]int[x]_t` to minimize the problem space of possible values.
+- Consider using `bool`, `size_t`, `unsigned` and `[u]int[x]_t` to minimize your problem space of possible values.
 - Don't fall into the premature optimization trap, but do think about whether you can improve cache locality easily.
     - Prefer arrays over linked lists when traversal is done more often - or its performance is more important - than insertion.
     - Prefer arrays of `struct`s instead of arrays of `struct *`s when the structs are small.
