@@ -1,7 +1,9 @@
 - Consider avoiding use of the C preprocessor, it may be tempting sometimes, but its semantics and readability when it comes to side-effects are not always clear or trivial. Furthermore, type-safe macros are not easy to write. For type-generic code, consider the use of `C11`'s `_Generic` -- in this case a very simple and very clear macro that wraps `_Generic` may be tolerated.
   - I would prefer to keep code C99 for more portability.
+    - Well that depends, C11 is well supported by many compilers and brings a few nice additions to the table (ie, atomics, threading and generic programming). What about pushing for more modern features and tools, and only when we get hit by a portability issue, then we take care of that? This way we have a real use-case that we can refer to (and cater to) when we decide to drop a few "modernization" features? In such a case I'd be perfectly fine with moving some parts of the code back to C99.
 - Consider `#pragma once` instead of `#ifndef FOO`, `#define FOO` and `#endif`.
   - It looks like `#pragma once` is not as standard as include guards. See http://stackoverflow.com/questions/1143936/pragma-once-vs-include-guards, for example.
+    - That's true. But it's supported everywhere, passes `-pedantic` and on some compilers (like VC) works better than include guards. I have the same argument here as I have with C11 vs. C99.
 - Consider using `enum`s instead of `#define`s. Enums are type-checked and the compiler can warn you about forgetting a `case`-clause for an enum value in a `switch` statement. This is also useful when adding a new value to the `enum` type.
 - Consider using `const` to declare your intent as much as possible. This also helps the compiler catch your mistake of mutating a value you didn't intend to.
     - Consider the difference between `int foo(struct bar *b)` and `int foo(const struct bar *const b)`: it is clear and guaranteed by the compiler that in the latter neither the struct nor the pointer you passed are going to be changed, while in the former you must not assume it is so.
@@ -11,7 +13,7 @@
     - In case of function pointers, it can be tolerated as long as `_func` is appended to the name and the typedef is not one of a pointer. A bad example would be `typedef int (*foo)(int, int)` and a good example would be `typedef int (foo_func)(int, int)`. The latter would be used to declare a variable using `foo_func *myfunc` which makes it (locally) clear that it is a pointer to a function.
 - For a module called `Foo`, its files would be called `foo.c` and `foo.h`, where `foo.h` contains its public interface. All symbols must start with `foo_`, including structs and enums. Private elements of a struct must be put into a separate opaque type whose name begins with `foo_` and ends with `_priv`. Enum values must be prefixed with the full enum name and must end with the value's name: `foo_err_type_nomem` for `enum foo_err_type`.
 - Consider using `talloc` for memory and resource management.
-- Consider using `bool`.
+- Consider using `bool`, `unsigned` and `[u]int[x]_t` to minimize the problem space of possible values.
 - Don't fall into the premature optimization trap, but do think about whether you can improve cache locality easily.
     - Prefer arrays over linked lists when traversal is done more often - or its performance is more important - than insertion.
     - Prefer arrays of `struct`s instead of arrays of `struct *`s when the structs are small.
