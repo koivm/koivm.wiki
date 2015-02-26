@@ -1,6 +1,7 @@
 - Consider avoiding use of the C preprocessor, it may be tempting sometimes, but its semantics and readability when it comes to side-effects are not always clear or trivial. Furthermore, type-safe macros are not easy to write. For type-generic code, consider the use of `C11`'s `_Generic` -- in this case a very simple and very clear macro that wraps `_Generic` may be tolerated.
   - I would prefer to keep code C99 for more portability.
     - Well that depends, C11 is well supported by many compilers and brings a few nice additions to the table (ie, atomics, threading and generic programming). What about pushing for more modern features and tools, and only when we get hit by a portability issue, then we take care of that? This way we have a real use-case that we can refer to (and cater to) when we decide to drop a few "modernization" features? In such a case I'd be perfectly fine with moving some parts of the code back to C99.
+    - As an additional note, the upcoming `GCC 5` and `Clang 3.6` have switched the default to `C11/GNU11`.
 - Consider `#pragma once` instead of `#ifndef FOO`, `#define FOO` and `#endif`.
   - It looks like `#pragma once` is not as standard as include guards. See http://stackoverflow.com/questions/1143936/pragma-once-vs-include-guards, for example.
     - That's true. But it's supported everywhere, passes `-pedantic` and on some compilers (like VC) works better than include guards. I have the same argument here as I have with C11 vs. C99.
