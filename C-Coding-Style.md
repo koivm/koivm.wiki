@@ -8,7 +8,7 @@
 - Consider using `enum`s instead of `#define`s. Enums are type-checked and the compiler can warn you about forgetting a `case`-clause for an enum value in a `switch` statement. This is also useful when adding a new value to the `enum` type.
 - Consider using `const` to declare your intent as much as possible. This also helps the compiler catch your mistake of mutating a value you didn't intend to.
     - Consider the difference between `int foo(struct bar *b)` and `int foo(const struct bar *const b)`: it is clear and guaranteed by the compiler that in the latter neither the struct nor the pointer you passed are going to be changed, while in the former you must not assume it is so.
-- Consider using `inline` to declare your intent, even if the compiler is going to ignore you.
+- Consider using `inline` and `static inline` to declare your intent, even if the compiler is going to ignore you. Also, note that `static inline` forces the compiler to inline a function, and so does `__attribute__((always_inline))` which is widely supported.
 - Consider avoiding `typedef`s except to make function pointers more readable.
     - If I declare `foo_t f` in a block of code, it is unclear whether it is a struct or an enum. On the other hand, using `struct foo f` or `enum foo f` makes it clear. This improves locality in coding style.
     - In case of function pointers, it can be tolerated as long as `_func` is appended to the name and the typedef is not one of a pointer. A bad example would be `typedef int (*foo)(int, int)` and a good example would be `typedef int (foo_func)(int, int)`. The latter would be used to declare a variable using `foo_func *myfunc` which makes it (locally) clear that it is a pointer to a function.
@@ -27,4 +27,4 @@
 - Always check return values and error codes. Including `malloc`. Yes, you may fail if `malloc` fails, but please fail safely instead of crashing.
 - Consider avoiding object-oriented constructs when possible. There is no reason to create `_new` and `_delete` functions for a struct of 2 scalar type elements. And there is almost no reason to create a struct at all in that case anyway. Simple functions that take arguments and return values usually work best.
 - Not C related, but consider automating as much tests (including memory management tests) as possible. Also consider running those tests before every commit using a hook into your version control system (ie, `.git/hooks/pre-commit`).
-- Every local `static` variable must be made `const`. This simplifies code paths and avoids nasty-to-debug side-effects.
+- Every local and global `static` variable must be made `const`. This simplifies code paths and avoids nasty-to-debug side-effects.
