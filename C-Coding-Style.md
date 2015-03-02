@@ -30,4 +30,6 @@
 - Always check return values and error codes. Including `malloc`. Yes, you may fail if `malloc` fails, but please fail safely instead of crashing.
 - Consider avoiding object-oriented constructs when possible. There is no reason to create `_new` and `_delete` functions for a struct of 2 scalar type elements. And there is almost no reason to create a struct at all in that case anyway. Simple functions that take arguments and return values usually work best.
 - Not C related, but consider automating as much tests (including memory management tests) as possible. Also consider running those tests before every commit using a hook into your version control system (ie, `.git/hooks/pre-commit`).
+    - Also, consider having all tests accessible via independent scripts or programs that return proper exit codes. This helps find at which point in the project history a bug was introduced (ie, using `git bisect`).
+    - Keep your commits small, your commit messages clear and your history clean.
 - Every local and global `static` variable must be made `const`. This simplifies code paths and avoids nasty-to-debug side-effects.
