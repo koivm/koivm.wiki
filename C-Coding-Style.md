@@ -6,7 +6,9 @@
   - It looks like `#pragma once` is not as standard as include guards. See http://stackoverflow.com/questions/1143936/pragma-once-vs-include-guards, for example.
     - That's true. But it's supported everywhere, passes `-pedantic` and on some compilers (like VC) works better than include guards. I have the same argument here as I have with C11 vs. C99.
 - Consider using `enum`s instead of `#define`s. Enums are type-checked and the compiler can warn you about forgetting a `case`-clause for an enum value in a `switch` statement. This is also useful when adding a new value to the `enum` type.
-- Always use `switch` statements for `enum`s instead of `if` statements. The former is checked by the compiler that all cases are covered. This is also useful when adding a new value to the `enum`.
+- Always use `switch` statements for `enum`s instead of `if` statements. The former is checked by the compiler that all cases are covered.
+    - This is also useful when adding a new value to the `enum`.
+    - Never use the `default:` clause, this completely invalidates compiler checks.
 - Consider using `const` to declare your intent as much as possible. This also helps the compiler catch your mistake of mutating a value you didn't intend to.
     - Consider the difference between `int foo(struct bar *b)` and `int foo(const struct bar *const b)`: it is clear and guaranteed by the compiler that in the latter neither the struct nor the pointer you passed are going to be changed, while in the former you must not assume it is so.
 - Consider using `inline` and `static inline` to declare your intent, even if the compiler is going to ignore you. Also, note that `static inline` forces the compiler to inline a function, and so does `__attribute__((always_inline))` which is widely supported.
