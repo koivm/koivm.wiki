@@ -33,3 +33,6 @@
     - Also, consider having all tests accessible via independent scripts or programs that return proper exit codes. This helps find at which point in the project history a bug was introduced (ie, using `git bisect`).
     - Keep your commits small, your commit messages clear and your history clean.
 - Every local and global `static` variable must be made `const`. This simplifies code paths and avoids nasty-to-debug side-effects.
+- Note that MSVC doesn't support C99's designated initializers.
+- Consider using array notation over pointer arithmetic when traversing an array for code that is easily vectorizable by the compiler. Note that array notation may generate slower code if not vectorized.
+    - https://software.intel.com/sites/default/files/8c/a9/CompilerAutovectorizationGuide.pdf
