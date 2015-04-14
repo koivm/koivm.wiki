@@ -36,3 +36,4 @@
 - Note that MSVC doesn't support C99's designated initializers.
 - Consider using array notation over pointer arithmetic when traversing an array for code that is easily vectorizable by the compiler. Note that array notation may generate slower code if not vectorized.
     - https://software.intel.com/sites/default/files/8c/a9/CompilerAutovectorizationGuide.pdf
+- Consider building, testing and running your program on OpenBSD and fix any issues or crashes that occur. In many cases, the platform serves as a very good `valgrind`.
